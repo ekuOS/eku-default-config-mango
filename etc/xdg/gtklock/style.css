@@ -1,28 +1,42 @@
-/* ekuOS default gtklock style. Override it in ~/.config/gtklock/style.css. */
+* {
+  font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
 window {
-  background-color: #201b14;
-  color: #ddca9e;
+  background-color: #0a0a0a;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fafafa;
 }
-
-#clock-label {
-  font-size: 64px;
-  color: #ddca9e;
-}
-
+#clock-label { font-size: 80px; font-weight: 300; letter-spacing: -3px; }
+#date-label { font-size: 14px; color: #a3a3a3; }
+#input-label { font-size: 12px; color: #d4d4d4; }
 #input-field {
+  min-height: 24px;
+  padding: 10px 14px;
+  background: rgba(23, 23, 23, 0.55);
+  color: #fafafa;
+  caret-color: #fafafa;
+  border: 1px solid #404040;
   border-radius: 8px;
-  border: 2px solid #c9b890;
-  background-color: rgba(255, 255, 255, 0.06);
-  color: #ddca9e;
+  box-shadow: none;
+  font-size: 14px;
 }
-
+#input-field:focus { border-color: #a3a3a3; box-shadow: 0 0 0 1px #525252; }
+#input-field selection { background: #525252; color: #fafafa; }
 #unlock-button {
+  background: #fafafa;
+  color: #0a0a0a;
+  border: 1px solid #fafafa;
   border-radius: 8px;
-  background: #ddca9e;
-  color: #201b14;
+  padding: 8px 18px;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
 }
-
-#warning-label,
-#error-label {
-  color: #ef5e5e;
-}
+#unlock-button:hover { background: #d4d4d4; border-color: #d4d4d4; }
+#unlock-button:focus { border-color: #737373; }
+#unlock-button:disabled { background: #404040; color: #a3a3a3; border-color: #404040; }
+#warning-label, #error-label, #message-box { color: #d4d4d4; font-size: 12px; }

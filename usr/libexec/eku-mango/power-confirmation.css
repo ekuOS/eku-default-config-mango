@@ -1,0 +1,54 @@
+#mango-power-confirmation {
+  background: transparent;
+  font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  font-size: 13px;
+  color: #fafafa;
+}
+
+#mango-power-confirmation .confirmation {
+  min-width: 310px;
+  padding: 17px;
+  background: rgba(18, 18, 18, 0.52);
+  border: 1px solid rgba(163, 163, 163, 0.30);
+  border-radius: 12px;
+  background-clip: padding-box;
+}
+
+#mango-power-confirmation .heading {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#mango-power-confirmation .description {
+  color: #d4d4d4;
+  margin-bottom: 8px;
+}
+
+#mango-power-confirmation button {
+  min-width: 68px;
+  min-height: 28px;
+  padding: 3px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(163, 163, 163, 0.30);
+  border-radius: 6px;
+  box-shadow: none;
+  color: #fafafa;
+}
+
+#mango-power-confirmation button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+#mango-power-confirmation button:focus-visible {
+  outline: 1px solid rgba(229, 229, 229, 0.55);
+  outline-offset: -2px;
+}
+
+#mango-power-confirmation button.confirm {
+  background: #e5e5e5;
+  color: #171717;
+}
+
+#mango-power-confirmation button.confirm:hover {
+  background: #fafafa;
+}
