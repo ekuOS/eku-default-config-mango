@@ -1,0 +1,28 @@
+/* ekuOS default gtklock style. Override it in ~/.config/gtklock/style.css. */
+window {
+  background-color: #201b14;
+  color: #ddca9e;
+}
+
+#clock-label {
+  font-size: 64px;
+  color: #ddca9e;
+}
+
+#input-field {
+  border-radius: 8px;
+  border: 2px solid #c9b890;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ddca9e;
+}
+
+#unlock-button {
+  border-radius: 8px;
+  background: #ddca9e;
+  color: #201b14;
+}
+
+#warning-label,
+#error-label {
+  color: #ef5e5e;
+}
