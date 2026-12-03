@@ -1,0 +1,73 @@
+window.background {
+  background-color: rgba(18, 18, 18, 0.70);
+  color: #fafafa;
+  border-radius: 12px;
+  font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  font-size: 13px;
+}
+
+window > headerbar.titlebar {
+  min-height: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fafafa;
+  border-bottom: 1px solid rgba(163, 163, 163, 0.24);
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
+}
+
+button,
+entry.password {
+  min-height: 30px;
+  padding: 2px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+  border: 1px solid rgba(163, 163, 163, 0.30);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+entry.password text {
+  caret-color: #fafafa;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+entry.password:focus-within,
+button:focus-visible {
+  outline: 1px solid #a3a3a3;
+  outline-offset: -2px;
+}
+
+entry.password selection,
+dropdown row:selected {
+  background: #e5e5e5;
+  color: #171717;
+}
+
+entry.password image,
+entry.password placeholder {
+  color: #d4d4d4;
+}
+
+flowboxchild {
+  background: none;
+  box-shadow: none;
+}
+
+flowboxchild:last-child button {
+  background: #e5e5e5;
+  color: #171717;
+}
+
+flowboxchild:last-child button:hover {
+  background: #fafafa;
+}
+
+dropdown popover > contents {
+  background: #171717;
+  color: #fafafa;
+  border: 1px solid rgba(163, 163, 163, 0.30);
+  border-radius: 8px;
+}

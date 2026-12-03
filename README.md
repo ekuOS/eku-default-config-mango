@@ -10,6 +10,9 @@ their matching paths under `/etc` and `/usr`.
 - `/etc/xdg/eku/swaync/` supplies the notification center, audio and power
   controls. The session generates device, IPv4 and uptime data under
   `XDG_RUNTIME_DIR`.
+- `/etc/xdg/eku/soteria/style.css` supplies the Polkit prompt theme. The
+  Mango session starts Soteria through a user service and uses
+  `lxqt-policykit-agent` if Soteria is unavailable.
 - `/etc/xdg/gtklock/` supplies the lock screen layout and style.
   `/usr/share/backgrounds/eku-mango/` contains the wallpaper and its blurred
   lock-screen variant.
@@ -22,6 +25,8 @@ their matching paths under `/etc` and `/usr`.
 
 The session expects Waybar with Mango modules, SwayNotificationCenter with
 widget toggles, Foot, Celer, gtklock, swaybg, swayidle and Fcitx5 with Mozc.
+Install `soteria` in the system path or in `~/.local/bin` to use the GTK
+Polkit prompt.
 The calendar and power dialogs use Python 3, PyGObject, GTK 3 and GTK Layer
 Shell. The audio controls use PipeWire and `pactl`. Screenshots use grim,
 Satty and wl-clipboard.
@@ -30,4 +35,6 @@ To customize the session, place a MangoWM config under
 `${XDG_CONFIG_HOME:-$HOME/.config}/mango/`. The supplied startup commands also
 look for `mango/waybar.jsonc`, `mango/waybar.css`, `swaync/config.json` and
 `swaync/style.css` there. gtklock accepts a user config in `gtklock/config.ini`.
+The Soteria launcher copies the theme to `soteria/style.css` when you first
+start it. Edit that file to customize the prompt.
 Place `wallpaper.jpg` in your Pictures directory to choose a desktop wallpaper.
