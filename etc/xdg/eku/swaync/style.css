@@ -1,0 +1,566 @@
+@import url("quick-network.css");
+@import url("uptime-status.css");
+@import url("audio-output.css");
+
+:root {
+  --cc-bg: rgba(18, 18, 18, 0.52);
+  --noti-bg: 23, 23, 23;
+  --noti-bg-alpha: 0.80;
+  --noti-border-color: rgba(163, 163, 163, 0.3);
+  --noti-bg-darker: #171717;
+  --noti-bg-hover: rgba(255, 255, 255, 0.07);
+  --noti-bg-focus: rgba(255, 255, 255, 0.13);
+  --noti-close-bg: #262626;
+  --noti-close-bg-hover: #404040;
+  --text-color: #fafafa;
+  --text-color-disabled: #a3a3a3;
+  --bg-selected: #e5e5e5;
+  --border-radius: 12px;
+  --notification-shadow: none;
+  --notification-icon-size: 38px;
+  --notification-app-icon-size: 16px;
+  --notification-group-icon-size: 24px;
+  --font-size-summary: 14px;
+  --font-size-body: 13px;
+  font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  font-size: 13px;
+}
+
+.control-center,
+.notification-row .notification-background .notification {
+  background-clip: padding-box;
+}
+
+.control-center {
+  /* Keep the frame out of the scroll viewport's size calculation. */
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--noti-border-color);
+  --notification-group-icon-size: 17px;
+}
+
+@keyframes control-center-slide-in {
+  from { transform: translateX(434px); }
+  to { transform: translateX(0); }
+}
+
+.blank-window.open .control-center {
+  animation: control-center-slide-in 220ms cubic-bezier(0.20, 0.75, 0.25, 1.0);
+}
+
+.control-center .widget-notifications {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.control-center .control-center-list {
+  padding: 6px 8px;
+}
+
+.control-center .notification-group {
+  margin: 4px 2px;
+  border-radius: 10px;
+}
+
+.control-center .notification-group:focus {
+  background: transparent;
+}
+
+.control-center .notification-group:focus-visible,
+.control-center .notification-row:focus-visible {
+  outline: 1px solid rgba(229, 229, 229, 0.35);
+  outline-offset: -1px;
+}
+
+.control-center .notification-group:not(.collapsed) {
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.control-center .notification-group.collapsed.not-expanded {
+  opacity: 0.72;
+}
+
+.control-center .notification-group .notification-group-headers,
+.control-center .notification-group .notification-group-buttons {
+  margin: 6px 9px 2px;
+}
+
+.control-center .notification-group .notification-group-header {
+  color: #d4d4d4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.control-center .notification-group .notification-group-buttons button {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  box-shadow: none;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+}
+
+.control-center .notification-group .notification-group-buttons button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.control-center .notification-row {
+  border-radius: 9px;
+}
+
+.control-center .notification-row .notification-background {
+  padding: 4px 6px;
+}
+
+.control-center .notification-group.collapsed .notification-row .notification-background {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.control-center .control-center-list .notification-row .notification-background .notification {
+  --border-radius: 9px;
+  --noti-border-color: rgba(229, 229, 229, 0.17);
+  background-color: rgba(var(--noti-bg), 0.35);
+}
+
+.control-center .control-center-list .notification-group.collapsed .notification-row:not(:only-child) .notification {
+  background-color: rgba(var(--noti-bg), 1);
+}
+
+.control-center .notification-group.collapsed .notification-row:not(:last-child) .notification {
+  opacity: 0.55;
+}
+
+.control-center scrollbar.vertical,
+.control-center scrollbar.vertical trough {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.control-center scrollbar.vertical slider {
+  min-width: 3px;
+  margin: 2px;
+  background: rgba(229, 229, 229, 0.19);
+  border: none;
+  border-radius: 99px;
+}
+
+.control-center scrollbar.vertical:hover slider {
+  background: rgba(229, 229, 229, 0.4);
+}
+
+.floating-notifications .notification-row .notification-background {
+  padding: 6px 14px;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background-color: var(--cc-bg);
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 8px 10px;
+}
+
+.notification-row .notification-background .notification .notification-content .text-box .body {
+  color: #d4d4d4;
+}
+
+.notification-row .notification-background .notification .notification-content .text-box .time {
+  color: #bdbdbd;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: rgba(229, 229, 229, 0.65);
+}
+
+.widget-title {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 0;
+}
+
+.widget-title > label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.widget-title > button {
+  min-height: 24px;
+  padding: 2px 9px;
+  font-size: 12px;
+}
+
+.control-center button:not(.close-button),
+.floating-notifications .notification-action > button {
+  color: #fafafa;
+  border-radius: 6px;
+}
+
+.control-center button:disabled,
+.control-center scale:disabled,
+.control-center switch:disabled,
+.control-center button:disabled label,
+.control-center button:disabled image {
+  filter: none;
+  opacity: 1;
+  -gtk-icon-filter: none;
+}
+
+.control-center .notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply .inline-reply-button:disabled {
+  background: rgba(var(--noti-bg), var(--noti-bg-alpha));
+  border: var(--border);
+  color: var(--text-color);
+}
+
+.widget-title > button,
+.widget-inhibitors > button,
+.notification-action > button {
+  background: rgba(255, 255, 255, 0.08);
+  border: var(--border);
+  box-shadow: none;
+}
+
+.widget-title > button:hover,
+.widget-inhibitors > button:hover,
+.notification-action > button:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.widget-volume.volume {
+  margin: 0 62px 0 12px;
+  padding: 8px 0 8px 12px;
+}
+
+.widget-volume.volume > box {
+  min-height: 34px;
+}
+
+.widget-volume.volume label {
+  margin-right: 12px;
+  color: #e5e5e5;
+  font-family: "Font Awesome 7 Free Solid";
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.widget-volume.volume scale trough {
+  min-height: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 0;
+  border-radius: 99px;
+}
+
+.widget-volume.volume scale highlight {
+  background: #d4d4d4;
+  border: 0;
+  border-radius: 99px;
+}
+
+.widget-volume.volume scale slider {
+  background: #fafafa;
+  border: 1px solid rgba(23, 23, 23, 0.35);
+  box-shadow: none;
+}
+
+.widget-menubar.audio-trigger {
+  margin: 10px 12px -50px;
+  padding: 0;
+  border-radius: 12px 12px var(--audio-heading-bottom-radius, 12px) var(--audio-heading-bottom-radius, 12px);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.widget-menubar.audio-trigger .menu-button-bar {
+  min-height: 50px;
+}
+
+.widget-menubar.audio-trigger .menu-button-bar > .start,
+.widget-menubar.audio-trigger .menu-button-bar > .end {
+  margin: 0;
+}
+
+.widget-menubar.audio-trigger .menu-button-bar button {
+  min-width: 32px;
+  min-height: 32px;
+  margin: 8px 8px 10px 0;
+  padding: 0;
+  background: transparent -gtk-icontheme("pan-down-symbolic") center / 16px 16px no-repeat;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.widget-menubar.audio-trigger .menu-button-bar button label {
+  font-size: 1px;
+  opacity: 0;
+}
+
+.widget-menubar.audio-trigger .menu-button-bar button:hover,
+.widget-menubar.audio-trigger .menu-button-bar button:checked {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.widget-menubar.audio-trigger .menu-button-bar button:checked {
+  background-image: -gtk-icontheme("pan-up-symbolic");
+}
+
+.widget-buttons-grid.audio-outputs {
+  margin: 0 12px 2px;
+  padding: 0 4px var(--audio-list-padding, 0px);
+  border-radius: 0 0 12px 12px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.widget-buttons-grid.audio-outputs flowboxchild {
+  padding: 0;
+  margin: 0;
+}
+
+.widget-buttons-grid.audio-outputs flowboxchild > button {
+  margin: var(--audio-row-margin, 0px) 0;
+  padding: var(--audio-row-padding, 0px) 30px var(--audio-row-padding, 0px) 10px;
+  min-height: var(--audio-row-height, 0px);
+  font-size: var(--audio-row-font, 0px);
+  opacity: var(--audio-row-opacity, 0);
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  background: transparent;
+  background-position: calc(100% - 10px) center;
+  background-repeat: no-repeat;
+  background-size: 15px 15px;
+  transition-property: background-color;
+}
+
+.widget-buttons-grid.audio-outputs flowboxchild > button label {
+  margin: 0;
+}
+
+.widget-buttons-grid.audio-outputs flowboxchild > button:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.widget-buttons-grid.quick-settings {
+  margin: 6px 10px 4px;
+  padding: 0;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild {
+  padding: 0 2px;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild > button {
+  min-width: 122px;
+  min-height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  background-color: rgba(255, 255, 255, 0.07);
+  background-position: center 10px;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+  background-image: var(--tile-icon);
+  color: #d4d4d4;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild > button > label {
+  margin: 22px 0 0;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild:nth-child(1) > button {
+  background-color: rgba(255, 255, 255, 0.22);
+  background-image: var(--network-tile-icon), url("quick-network-ip-2x.svg");
+  background-position: center 10px, center 31px;
+  background-size: 18px 18px, 122px 19px;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild:nth-child(1) > button > label {
+  color: transparent;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild:nth-child(2) > button {
+  --tile-icon: -gtk-icontheme("bluetooth-disabled-symbolic");
+}
+
+.widget-buttons-grid.quick-settings flowboxchild:nth-child(2) > button:checked {
+  --tile-icon: -gtk-icontheme("bluetooth-active-symbolic");
+}
+
+.widget-buttons-grid.quick-settings flowboxchild:nth-child(3) > button {
+  --tile-icon: -gtk-icontheme("preferences-system-notifications-symbolic");
+}
+
+.widget-buttons-grid.quick-settings flowboxchild:nth-child(3) > button:checked {
+  --tile-icon: -gtk-icontheme("notifications-disabled-symbolic");
+}
+
+.widget-buttons-grid.quick-settings flowboxchild > button.toggle:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.widget-buttons-grid.quick-settings flowboxchild > button.toggle:checked {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #fafafa;
+}
+
+.widget-buttons-grid.quick-settings flowboxchild > button.toggle:checked:hover {
+  background-color: rgba(255, 255, 255, 0.30);
+}
+
+.widget-menubar.power {
+  margin: 12px;
+  padding: 0;
+}
+
+.widget-menubar.power .menu-button-bar > .start,
+.widget-menubar.power .menu-button-bar > .end {
+  margin: 0;
+}
+
+.widget-menubar.power .menu-button-bar > .end button {
+  background: transparent;
+  background-image: -gtk-icontheme("system-shutdown-symbolic"), var(--uptime-status-image, none);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 7px) center, 8px center;
+  background-size: 16px 16px, 200px 30px;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  color: #e5e5e5;
+  /* Match the 420px notification center minus the two 12px margins. */
+  min-width: 396px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-menubar.power .menu-button-bar > .end button label {
+  font-size: 1px;
+  opacity: 0;
+}
+
+.widget-menubar.power .menu-button-bar > .end button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.widget-menubar.power .menu-button-bar > .end button:active,
+.widget-menubar.power .menu-button-bar > .end button:checked {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.widget-menubar.power .power-actions {
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.widget-menubar.power .power-actions > button {
+  min-height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.07);
+  background-size: 20px 20px;
+  background-position: center 10px;
+  background-repeat: no-repeat;
+  color: #ededed;
+}
+
+.widget-menubar.power .power-actions > button:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.widget-menubar.power .power-actions > button:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -2px;
+}
+
+.widget-menubar.power .power-actions > button > label {
+  margin: 24px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Menubar puts actions in a vertical box. Use 128px cells with 6px gaps
+   in the 396px-wide content area and share the row of the previous cell. */
+.widget-menubar.power .power-actions > button:nth-child(1) {
+  margin-right: 268px;
+  background-image: -gtk-icontheme("system-lock-screen-symbolic");
+}
+
+.widget-menubar.power .power-actions > button:nth-child(2) {
+  margin: -64px 134px 0;
+  background-image: -gtk-icontheme("weather-clear-night-symbolic");
+}
+
+.widget-menubar.power .power-actions > button:nth-child(3) {
+  margin: -64px 0 0 268px;
+  background-image: -gtk-icontheme("system-log-out-symbolic");
+}
+
+.widget-menubar.power .power-actions > button:nth-child(4) {
+  margin: 6px 201px 0 67px;
+  background-image: -gtk-icontheme("system-reboot-symbolic");
+}
+
+.widget-menubar.power .power-actions > button:nth-child(5) {
+  margin: -64px 67px 0 201px;
+  background-image: -gtk-icontheme("system-shutdown-symbolic");
+}
+
+.widget-mpris {
+  --mpris-album-art-icon-size: 72px;
+  --mpris-album-art-overlay: rgba(12, 12, 12, 0.50);
+  --mpris-album-art-shadow: none;
+  --mpris-button-hover: rgba(255, 255, 255, 0.16);
+  margin: 10px 12px 2px;
+  padding: 0;
+}
+
+.widget-mpris .widget-mpris-player {
+  margin: 0;
+  background: rgba(18, 18, 18, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+
+.widget-mpris .widget-mpris-player .mpris-background {
+  filter: blur(18px);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 10px 12px 7px;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-album-art {
+  border-radius: 9px;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-title {
+  color: #fafafa;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-subtitle {
+  color: #d4d4d4;
+  font-size: 12px;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 2px;
+}
+
+.notification progressbar progress {
+  background: #d4d4d4;
+}

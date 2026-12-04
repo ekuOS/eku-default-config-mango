@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+profile=${XDG_CONFIG_HOME:-$HOME/.config}/fcitx5/profile
+if [ ! -e "$profile" ]; then
+    mkdir -p -- "${profile%/*}"
+    (umask 077; set -C; cat /etc/xdg/eku/fcitx5/profile > "$profile")
+fi
+exec fcitx5 -d

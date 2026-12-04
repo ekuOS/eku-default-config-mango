@@ -1,24 +1,78 @@
-* {
-  font-family: "Noto Sans", "Noto Sans CJK JP", sans-serif;
-  font-size: 13px;
-}
+@import url("base.css");
 
 window#waybar {
-  background: rgba(32, 27, 20, 0.85);
-  color: #ddca9e;
+  background: rgba(23, 23, 23, 0.12);
+  border: 1px solid rgba(163, 163, 163, 0.25);
+  border-radius: 10px;
+  color: #fafafa;
 }
 
-#workspaces button {
-  padding: 0 6px;
-  color: #ddca9e;
-  background: none;
+#workspaces, #window, #clock, #pulseaudio, #cpu, #memory, #custom-gpu {
+  background: transparent;
+  border: none;
+  color: #d4d4d4;
 }
 
-#workspaces button.active {
-  background: #ddca9e;
-  color: #201b14;
+#workspace-strip {
+  padding: 3px 5px;
 }
 
-#clock, #tray, #network, #pulseaudio, #battery, #custom-notification {
-  padding: 0 10px;
+#workspace-strip #workspaces {
+  padding: 0;
+}
+
+#custom-workspace {
+  min-width: 16px;
+  padding: 0 9px;
+  border-radius: 5px;
+}
+
+#custom-input-method {
+  color: #d4d4d4;
+  font-weight: 600;
+  min-width: 16px;
+  padding: 4px 6px;
+}
+
+#control-center-strip {
+  margin: 3px 9px 3px 0;
+  padding: 0 2px;
+}
+
+#control-center-strip #pulseaudio {
+  min-width: 16px;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+#control-center-strip #custom-notifications,
+#control-center-strip #custom-power {
+  font-family: "Font Awesome 7 Free Solid";
+  font-weight: 900;
+  color: #d4d4d4;
+  min-width: 26px;
+  border-radius: 5px;
+}
+
+#workspaces button, #custom-workspace {
+  color: #d4d4d4;
+}
+
+#workspaces button:hover, #custom-workspace:hover {
+  background: rgba(163, 163, 163, 0.20);
+  color: #fafafa;
+}
+
+#workspaces button.active, #custom-workspace.active {
+  background: #fafafa;
+  color: #0a0a0a;
+}
+
+#workspaces button.urgent, #custom-workspace.urgent {
+  background: #404040;
+  color: #fafafa;
+}
+
+#clock {
+  color: #fafafa;
 }

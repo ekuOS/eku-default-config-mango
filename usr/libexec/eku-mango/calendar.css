@@ -1,0 +1,62 @@
+window#mango-calendar,
+window#mango-calendar-dismiss {
+  background: transparent;
+}
+
+#mango-calendar calendar {
+  -GtkCalendar-vertical-separation: 7;
+  background: rgba(18, 18, 18, 0.68);
+  background-clip: padding-box;
+  border: 1px solid rgba(229, 229, 229, 0.19);
+  border-radius: 12px;
+  color: #e5e5e5;
+  font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+  font-size: 13px;
+  padding: 10px;
+}
+
+#mango-calendar calendar.header {
+  background: transparent;
+  border: none;
+  color: #fafafa;
+  font-weight: 600;
+}
+
+#mango-calendar calendar.highlight {
+  background: rgba(255, 255, 255, 0.07);
+  background-clip: padding-box;
+  border: 0;
+  border-bottom: 8px solid transparent;
+  border-radius: 7px / 7px 7px 15px 15px;
+  color: #bdbdbd;
+}
+
+#mango-calendar calendar.day-name {
+  padding: 5px 10px 15px;
+}
+
+#mango-calendar calendar.button {
+  -gtk-icon-transform: translateY(2px);
+  background: transparent;
+  border-radius: 4px;
+  color: #d4d4d4;
+}
+
+#mango-calendar calendar.button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fafafa;
+}
+
+#mango-calendar calendar:indeterminate {
+  color: #a3a3a3;
+}
+
+#mango-calendar calendar:selected {
+  /* GTK 3 draws the number at the top of the day cell. */
+  background: #e5e5e5;
+  background-clip: padding-box;
+  border: solid transparent;
+  border-width: 0 8px 16px;
+  border-radius: 14px / 6px 6px 22px 22px;
+  color: #171717;
+}
