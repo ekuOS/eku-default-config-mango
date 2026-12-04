@@ -1,201 +1,41 @@
+// ekuOS Waybar defaults for MangoWM.
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
-  "spacing": 8,
-  "margin-top": 8,
-  "margin-left": 14,
-  "margin-right": 14,
-  "fixed-center": true,
-  "modules-left": [
-    "group/workspace-strip",
-    "mango/window"
-  ],
-  "modules-center": [
-    "clock"
-  ],
-  "modules-right": [
-    "tray",
-    "custom/input-method",
-    "cpu",
-    "memory",
-    "custom/gpu",
-    "group/control-center-strip"
-  ],
-  "group/control-center-strip": {
-    "orientation": "inherit",
-    "modules": [
-      "pulseaudio",
-      "custom/notifications",
-      "custom/power"
-    ]
-  },
-  "group/workspace-strip": {
-    "orientation": "inherit",
-    "modules": [
-      "mango/workspaces#overview",
-      "custom/workspace#1",
-      "custom/workspace#2",
-      "custom/workspace#3",
-      "custom/workspace#4",
-      "custom/workspace#5",
-      "custom/workspace#6",
-      "custom/workspace#7",
-      "custom/workspace#8",
-      "custom/workspace#9"
-    ],
-    "on-scroll-up": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ previous",
-    "on-scroll-down": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ next"
-  },
-  "mango/workspaces#overview": {
-    "tag-filter": [
-      0
-    ],
-    "on-click": "activate"
-  },
-  "custom/workspace#1": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 1",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 1"
-  },
-  "custom/workspace#2": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 2",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 2"
-  },
-  "custom/workspace#3": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 3",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 3"
-  },
-  "custom/workspace#4": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 4",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 4"
-  },
-  "custom/workspace#5": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 5",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 5"
-  },
-  "custom/workspace#6": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 6",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 6"
-  },
-  "custom/workspace#7": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 7",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 7"
-  },
-  "custom/workspace#8": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 8",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 8"
-  },
-  "custom/workspace#9": {
-    "exec": "exec python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ watch 9",
-    "return-type": "json",
-    "restart-interval": 2,
-    "hide-empty-text": true,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "python3 /usr/libexec/eku-mango/workspaces.py @OUTPUT@ select 9"
-  },
-  "mango/window": {
-    "format": "{title}",
-    "max-length": 55
-  },
-  "tray": {
-    "ignore-list": [
-      ""
-    ]
-  },
-  "custom/input-method": {
-    "exec": "python3 /usr/libexec/eku-mango/input-method.py",
-    "return-type": "json",
-    "restart-interval": 2,
-    "exec-on-event": false,
-    "tooltip": false,
-    "on-click": "fcitx5-remote -t",
-    "on-click-right": "fcitx5-configtool"
-  },
-  "cpu": {
-    "interval": 2,
-    "format": "CPU {usage}%",
-    "tooltip": false
-  },
-  "memory": {
-    "interval": 2,
-    "format": "RAM {percentage:>3}%",
-    "tooltip-format": "{used:.1f} / {total:.1f} GiB"
-  },
-  "custom/gpu": {
-    "exec": "bash /usr/libexec/eku-mango/gpu-usage.sh",
-    "interval": 2,
-    "format": "GPU {}",
-    "tooltip": false
-  },
-  "custom/notifications": {
-    "format": "",
-    "on-click": "swaync-client -t -sw",
-    "tooltip-format": "通知センター"
-  },
-  "custom/power": {
-    "format": "",
-    "on-click": "swaync-client -t -sw",
-    "tooltip-format": "Power Menu"
-  },
-  "pulseaudio": {
-    "format": "<span font_family='Font Awesome 7 Free Solid'>{icon}</span>",
-    "format-muted": "<span font_family='Font Awesome 7 Free Solid'></span>",
-    "format-icons": {
-      "default": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "on-click": "swaync-client -t -sw",
-    "on-click-right": "pavucontrol"
+  "height": 30,
+  "modules-left": ["ext/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "network", "pulseaudio", "battery", "custom/notification"],
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "sort-by-id": true
   },
   "clock": {
-    "locale": "C",
-    "interval": 1,
-    "format": "{:%m/%d %a  %H:%M:%S}",
-    "tooltip-format": "{:%Y-%m-%d %A}",
-    "on-click": "python3 /usr/libexec/eku-mango/calendar-popup.py"
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "tray": { "spacing": 8 },
+  "network": {
+    "format-wifi": "Wi-Fi {essid}",
+    "format-ethernet": "Ethernet",
+    "format-disconnected": "Offline",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+  "pulseaudio": {
+    "format": "Vol {volume}%",
+    "format-muted": "Muted"
+  },
+  "battery": {
+    "format": "Bat {capacity}%"
+  },
+  "custom/notification": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "format": "{text}",
+    "format-icons": {},
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
   }
 }

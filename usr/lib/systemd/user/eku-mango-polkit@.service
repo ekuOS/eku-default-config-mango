@@ -1,9 +1,0 @@
-[Unit]
-Description=MangoWM Polkit authentication agent for session %I
-PartOf=mango-session.target
-
-[Service]
-Environment=XDG_SESSION_ID=%I
-ExecStart=/usr/libexec/eku-mango/polkit-agent
-Restart=on-failure
-RestartSec=2s

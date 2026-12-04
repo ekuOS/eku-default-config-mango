@@ -1,9 +1,0 @@
-#!/bin/sh
-set -eu
-
-picture_dir=${XDG_PICTURES_DIR:-$(xdg-user-dir PICTURES 2>/dev/null || printf '%s' "$HOME/Pictures")}
-wallpaper=$picture_dir/wallpaper.jpg
-if [ ! -r "$wallpaper" ]; then
-    wallpaper=/usr/share/backgrounds/eku-mango/wallpaper.jpg
-fi
-exec swaybg -i "$wallpaper" -m fill
